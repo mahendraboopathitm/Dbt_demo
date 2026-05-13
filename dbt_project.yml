@@ -1,0 +1,36 @@
+name: 'my_new_project'
+version: '1.0.0'
+config-version: 2
+
+profile: 'Dbt_demo'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+target-path: "target"  # directory which will store compiled SQL files
+clean-targets:         # directories to be removed by `dbt clean`
+  - "target"
+  - "dbt_packages"
+
+models:
+  databricks_project:
+    staging:
+      +materialized: view          # staging = views
+      +schema: staging
+    intermediate:
+      +materialized: ephemeral     # intermediate = CTEs (no table created)
+    marts:
+      +materialized: table         # marts = permanent tables
+      +schema: marts
+
+seeds:
+  databricks_project:
+    +schema: seeds
+
+snapshots:
+  databricks_project:
+    +target_schema: snapshots
